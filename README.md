@@ -14,6 +14,95 @@ flowchart LR
 ```
 
 - **MySQL (`db_absenqr_sql` — 8 Tabel 3NF):** `users`, `faculties`, `study_programs`, `students`, `organizers`, `events`, `event_sessions` (menyimpan lokasi geofence sementara & jadwal check-in/check-out), dan `event_participants`. Dilengkapi 2 trigger cek peran (`trg_students_check_role`, `trg_organizers_check_role`) dan `CHECK` constraint jadwal/koordinat.
+
+  ```mermaid
+  erDiagram
+      users ||--o| students : is_student
+      users ||--o| organizers : is_organizer
+      faculties ||--o{ study_programs : has
+      study_programs ||--o{ students : enrolls
+      users ||--o{ events : organizes
+      events ||--o{ event_sessions : has
+      events ||--o{ event_participants : registers
+      students ||--o{ event_participants : participates_in
+
+      users {
+          bigint id PK
+          varchar full_name
+          varchar email UK
+          varchar password_hash
+          enum role
+          enum status
+          datetime created_at
+          datetime updated_at
+      }
+      faculties {
+          int id PK
+          varchar code UK
+          varchar name UK
+          datetime created_at
+          datetime updated_at
+      }
+      study_programs {
+          int id PK
+          int faculty_id FK
+          varchar code UK
+          varchar name
+          datetime created_at
+          datetime updated_at
+      }
+      students {
+          bigint user_id PK,FK
+          varchar nim UK
+          int study_program_id FK
+          tinyint semester
+          smallint entry_year
+          varchar phone
+          datetime created_at
+          datetime updated_at
+      }
+      organizers {
+          bigint user_id PK,FK
+          varchar organization_name
+          enum organization_type
+          varchar phone
+          datetime created_at
+          datetime updated_at
+      }
+      events {
+          bigint id PK
+          varchar title
+          text description
+          bigint organizer_id FK
+          enum status
+          datetime created_at
+          datetime updated_at
+      }
+      event_sessions {
+          bigint id PK
+          bigint event_id FK
+          varchar title
+          varchar location_name
+          decimal latitude
+          decimal longitude
+          int radius_m
+          datetime checkin_open_at
+          datetime late_after
+          datetime checkin_close_at
+          datetime checkout_open_at
+          datetime checkout_close_at
+          enum status
+          boolean is_finalized
+          datetime created_at
+          datetime updated_at
+      }
+      event_participants {
+          bigint event_id PK,FK
+          bigint student_id PK,FK
+          datetime registered_at
+      }
+  ```
+
 - **MongoDB (`db_absenqr_nosql` — 3 Collection + `$jsonSchema`):**
   - `qr_tokens` — menyimpan hash **SHA-256** token QR dinamis per sesi dengan **TTL index** hapus otomatis saat masa berlaku habis (default 30 detik).
   - `attendances` — menyimpan catatan kehadiran per sesi per mahasiswa (`present`, `late`, `excused`, `absent`), lokasi GeoJSON `2dsphere`, **partial unique index** `device_hash` per sesi (anti-titip absen), dan koreksi manual.
