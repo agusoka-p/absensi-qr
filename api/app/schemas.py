@@ -1,4 +1,4 @@
-"""Skema request dan response Pydantic v2 untuk 17 endpoint RESTful API QR."""
+"""Skema request dan response Pydantic v2 untuk 30 endpoint RESTful API QR."""
 
 from datetime import datetime
 from typing import Literal
@@ -142,6 +142,103 @@ class AttendanceOut(BaseModel):
     device_hash: str | None = None
     checkin_distance_m: float | None = None
     note: str | None = None
+
+
+class FacultyCreate(BaseModel):
+    code: str = Field(min_length=2, max_length=20)
+    name: str = Field(min_length=3, max_length=150)
+
+
+class FacultyUpdate(BaseModel):
+    code: str | None = Field(default=None, min_length=2, max_length=20)
+    name: str | None = Field(default=None, min_length=3, max_length=150)
+
+
+class FacultyOut(BaseModel):
+    id: int
+    code: str
+    name: str
+    created_at: datetime
+
+
+class StudyProgramCreate(BaseModel):
+    faculty_id: int = Field(ge=1)
+    code: str = Field(min_length=2, max_length=20)
+    name: str = Field(min_length=3, max_length=150)
+
+
+class StudyProgramUpdate(BaseModel):
+    faculty_id: int | None = Field(default=None, ge=1)
+    code: str | None = Field(default=None, min_length=2, max_length=20)
+    name: str | None = Field(default=None, min_length=3, max_length=150)
+
+
+class StudyProgramOut(BaseModel):
+    id: int
+    faculty_id: int
+    faculty_code: str
+    faculty_name: str
+    code: str
+    name: str
+    created_at: datetime
+
+
+class StudentProfileOut(BaseModel):
+    nim: str
+    study_program_id: int
+    semester: int
+    entry_year: int
+    phone: str | None
+
+
+class OrganizerProfileOut(BaseModel):
+    organization_name: str
+    organization_type: str
+    phone: str | None
+
+
+class UserDetailOut(BaseModel):
+    id: int
+    full_name: str
+    email: str
+    role: str
+    status: str
+    created_at: datetime
+    student_profile: StudentProfileOut | None = None
+    organizer_profile: OrganizerProfileOut | None = None
+
+
+class StudentAccountCreate(BaseModel):
+    full_name: str = Field(min_length=3, max_length=150)
+    email: str = Field(min_length=5, max_length=150, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str = Field(min_length=6, max_length=128)
+    nim: str = Field(min_length=4, max_length=30)
+    study_program_id: int = Field(ge=1)
+    semester: int = Field(ge=1, le=14)
+    entry_year: int = Field(ge=2000, le=2100)
+    phone: str | None = Field(default=None, max_length=20)
+
+
+class OrganizerAccountCreate(BaseModel):
+    full_name: str = Field(min_length=3, max_length=150)
+    email: str = Field(min_length=5, max_length=150, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str = Field(min_length=6, max_length=128)
+    organization_name: str = Field(min_length=2, max_length=150)
+    organization_type: Literal["bem", "hmj", "ukm", "fakultas", "kampus", "lainnya"]
+    phone: str | None = Field(default=None, max_length=20)
+
+
+class UserMasterUpdate(BaseModel):
+    full_name: str | None = Field(default=None, min_length=3, max_length=150)
+    email: str | None = Field(default=None, min_length=5, max_length=150, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str | None = Field(default=None, min_length=6, max_length=128)
+    status: Literal["active", "inactive", "suspended"] | None = None
+    study_program_id: int | None = Field(default=None, ge=1)
+    semester: int | None = Field(default=None, ge=1, le=14)
+    entry_year: int | None = Field(default=None, ge=2000, le=2100)
+    organization_name: str | None = Field(default=None, min_length=2, max_length=150)
+    organization_type: Literal["bem", "hmj", "ukm", "fakultas", "kampus", "lainnya"] | None = None
+    phone: str | None = Field(default=None, max_length=20)
     updated_by: int | None = None
 
 
@@ -211,3 +308,100 @@ class MyAttendanceRow(BaseModel):
     device_hash: str | None = None
     checkin_distance_m: float | None = None
     note: str | None = None
+
+
+class FacultyCreate(BaseModel):
+    code: str = Field(min_length=2, max_length=20)
+    name: str = Field(min_length=3, max_length=150)
+
+
+class FacultyUpdate(BaseModel):
+    code: str | None = Field(default=None, min_length=2, max_length=20)
+    name: str | None = Field(default=None, min_length=3, max_length=150)
+
+
+class FacultyOut(BaseModel):
+    id: int
+    code: str
+    name: str
+    created_at: datetime
+
+
+class StudyProgramCreate(BaseModel):
+    faculty_id: int = Field(ge=1)
+    code: str = Field(min_length=2, max_length=20)
+    name: str = Field(min_length=3, max_length=150)
+
+
+class StudyProgramUpdate(BaseModel):
+    faculty_id: int | None = Field(default=None, ge=1)
+    code: str | None = Field(default=None, min_length=2, max_length=20)
+    name: str | None = Field(default=None, min_length=3, max_length=150)
+
+
+class StudyProgramOut(BaseModel):
+    id: int
+    faculty_id: int
+    faculty_code: str
+    faculty_name: str
+    code: str
+    name: str
+    created_at: datetime
+
+
+class StudentProfileOut(BaseModel):
+    nim: str
+    study_program_id: int
+    semester: int
+    entry_year: int
+    phone: str | None
+
+
+class OrganizerProfileOut(BaseModel):
+    organization_name: str
+    organization_type: str
+    phone: str | None
+
+
+class UserDetailOut(BaseModel):
+    id: int
+    full_name: str
+    email: str
+    role: str
+    status: str
+    created_at: datetime
+    student_profile: StudentProfileOut | None = None
+    organizer_profile: OrganizerProfileOut | None = None
+
+
+class StudentAccountCreate(BaseModel):
+    full_name: str = Field(min_length=3, max_length=150)
+    email: str = Field(min_length=5, max_length=150, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str = Field(min_length=6, max_length=128)
+    nim: str = Field(min_length=4, max_length=30)
+    study_program_id: int = Field(ge=1)
+    semester: int = Field(ge=1, le=14)
+    entry_year: int = Field(ge=2000, le=2100)
+    phone: str | None = Field(default=None, max_length=20)
+
+
+class OrganizerAccountCreate(BaseModel):
+    full_name: str = Field(min_length=3, max_length=150)
+    email: str = Field(min_length=5, max_length=150, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str = Field(min_length=6, max_length=128)
+    organization_name: str = Field(min_length=2, max_length=150)
+    organization_type: Literal["bem", "hmj", "ukm", "fakultas", "kampus", "lainnya"]
+    phone: str | None = Field(default=None, max_length=20)
+
+
+class UserMasterUpdate(BaseModel):
+    full_name: str | None = Field(default=None, min_length=3, max_length=150)
+    email: str | None = Field(default=None, min_length=5, max_length=150, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str | None = Field(default=None, min_length=6, max_length=128)
+    status: Literal["active", "inactive", "suspended"] | None = None
+    study_program_id: int | None = Field(default=None, ge=1)
+    semester: int | None = Field(default=None, ge=1, le=14)
+    entry_year: int | None = Field(default=None, ge=2000, le=2100)
+    organization_name: str | None = Field(default=None, min_length=2, max_length=150)
+    organization_type: Literal["bem", "hmj", "ukm", "fakultas", "kampus", "lainnya"] | None = None
+    phone: str | None = Field(default=None, max_length=20)

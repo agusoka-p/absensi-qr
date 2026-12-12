@@ -1,0 +1,32 @@
+meta {
+  name: 29_admin_create_organizer
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{base_url}}/organizers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "full_name": "Panitia Uji",
+    "email": "panitia.uji@kampus.ac.id",
+    "password": "password123",
+    "organization_name": "UKM Riset Uji",
+    "organization_type": "ukm",
+    "phone": "081234567891"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.id) {
+    bru.setEnvVar("new_organizer_id", String(res.body.id));
+  }
+}

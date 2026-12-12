@@ -138,11 +138,12 @@ flowchart TD
 
 ---
 
-## Daftar Endpoint Utama (17 Endpoint)
+## Daftar Endpoint Utama (30 Endpoint)
 
 | Kelompok | Endpoint | Fungsi & Akses |
 |---|---|---|
 | **Sistem & Auth** | `GET /health`, `POST /auth/login` | Cek koneksi MySQL + MongoDB; login `email + password` → JWT |
+| **Master Data (Admin)** | `GET/POST/PUT/DELETE /faculties`, `GET/POST/PUT/DELETE /study-programs`, `GET /users`, `POST /students`, `POST /organizers`, `PUT/DELETE /users/{id}` | Kelola master fakultas, prodi, mahasiswa & panitia (`admin`; `DELETE /users/{id}` ditolak `409` jika mahasiswa punya absensi di MongoDB) |
 | **Kegiatan & Sesi** | `GET /events`, `GET /events/{id}`, `POST /events`, `PUT /events/{id}`, `DELETE /events/{id}`, `POST /events/{id}/sessions`, `PATCH /sessions/{id}/cancel` | Kelola event & sesi (`organizer` pemilik/`admin`; `DELETE` ditolak `409` jika sudah ada absensi di MongoDB) |
 | **Peserta** | `POST /events/{id}/participants` | Pendaftaran mandiri (`student`) |
 | **QR Dinamis** | `POST /sessions/{id}/qr` | Terbitkan token QR dinamis berlaku 30 detik untuk sesi aktif (`organizer` pemilik/`admin`) |
@@ -192,9 +193,10 @@ Tunggu hingga muncul `Application startup complete` (dokumentasi interaktif ters
 ### 5. Uji Menggunakan Bruno
 1. Buka **Bruno** → **Open Collection** → pilih folder `bruno_collection/`.
 2. Di pojok kanan atas, pilih environment **`local`** (`http://127.0.0.1:8000`).
-3. Jalankan request secara berurutan dari **`01_health`** sampai **`25_delete_empty_event`**:
+3. Jalankan request secara berurutan dari **`01_health`** sampai **`35_admin_delete_faculty`**:
    - **`12_checkin_out_of_radius_fail`** (`400`), **`13_checkin_invalid_qr_fail`** (`400`), **`16_checkin_device_reuse_fail`** (`409`), dan **`23_delete_event_blocked`** (`409`) **memang sengaja ditolak** untuk memverifikasi validasi keamanan sistem.
    - Setelah menjalankan **`14_generate_qr`** (`201`), segera jalankan **`15_checkin_student_1_success`** (`201`), **`16_checkin_device_reuse_fail`** (`409`), dan **`17_checkin_student_2_success`** (`201`) **dalam waktu di bawah 30 detik** sebelum token QR kedaluwarsa.
+   - **`26_admin_create_faculty`** s.d. **`35_admin_delete_faculty`** menguji CRUD data master penuh oleh `admin` (fakultas → prodi → mahasiswa → panitia → update → hapus bersih).
 4. Untuk mengulang pengujian dari awal, jalankan ulang `database/init_sql.sql` dan `mongosh --file database/init_nosql.js`.
 
 ### Akun Seed (Password semua akun: `password123`)

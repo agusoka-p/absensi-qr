@@ -1,0 +1,15 @@
+meta {
+  name: 32_admin_delete_student
+  type: http
+  seq: 32
+}
+
+delete {
+  url: {{base_url}}/users/{{new_student_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}

@@ -1,0 +1,29 @@
+meta {
+  name: 27_admin_create_prodi
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{base_url}}/study-programs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "faculty_id": {{new_faculty_id}},
+    "code": "MAT-UJI",
+    "name": "Matematika Uji"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.id) {
+    bru.setEnvVar("new_prodi_id", String(res.body.id));
+  }
+}

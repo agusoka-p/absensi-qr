@@ -1,0 +1,15 @@
+meta {
+  name: 33_admin_delete_organizer
+  type: http
+  seq: 33
+}
+
+delete {
+  url: {{base_url}}/users/{{new_organizer_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}

@@ -7,11 +7,12 @@ from sqlalchemy.orm import Session
 
 from app import auth
 from app.database import get_mongo_db, get_sql_db
-from app.routers import attendances, events
+from app.routers import attendances, events, master
 
 app = FastAPI(title="API Absensi Kegiatan Kampus — QR Dinamis (Polyglot)", version="1.0")
 
 app.include_router(auth.router)
+app.include_router(master.router)
 app.include_router(events.router)
 app.include_router(attendances.router)
 

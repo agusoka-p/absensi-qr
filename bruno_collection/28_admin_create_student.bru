@@ -1,0 +1,34 @@
+meta {
+  name: 28_admin_create_student
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{base_url}}/students
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "full_name": "Nengah Uji",
+    "email": "nengah.uji@student.kampus.ac.id",
+    "password": "password123",
+    "nim": "2315109999",
+    "study_program_id": {{new_prodi_id}},
+    "semester": 3,
+    "entry_year": 2024,
+    "phone": "081234567890"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.id) {
+    bru.setEnvVar("new_student_id", String(res.body.id));
+  }
+}

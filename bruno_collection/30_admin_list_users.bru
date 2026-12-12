@@ -1,0 +1,15 @@
+meta {
+  name: 30_admin_list_users
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{base_url}}/users
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}

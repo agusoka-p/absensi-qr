@@ -1,0 +1,15 @@
+meta {
+  name: 34_admin_delete_prodi
+  type: http
+  seq: 34
+}
+
+delete {
+  url: {{base_url}}/study-programs/{{new_prodi_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}

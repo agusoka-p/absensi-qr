@@ -1,0 +1,22 @@
+meta {
+  name: 31_admin_update_student
+  type: http
+  seq: 31
+}
+
+put {
+  url: {{base_url}}/users/{{new_student_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "full_name": "Nengah Uji Updated",
+    "semester": 4
+  }
+}
