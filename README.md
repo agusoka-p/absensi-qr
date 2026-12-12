@@ -84,7 +84,7 @@ QR_TTL_SECONDS=30
 
 ### 3. Pasang Database MySQL & MongoDB
 1. **MySQL (`db_absenqr_sql`):** Nyalakan MySQL di Laragon, buka `database/init_sql.sql` di DBeaver pada koneksi `127.0.0.1:3306` (`root`), lalu eksekusi seluruh skrip (**`Alt + X`**).
-2. **MongoDB (`db_absenqr_nosql`):** Pastikan service **MongoDB** berjalan, buka terminal di folder `Sistem-absensi-kegiatan-qr`, lalu jalankan:
+2. **MongoDB (`db_absenqr_nosql`):** Pastikan service **MongoDB** berjalan, buka terminal di folder `absensi-qr`, lalu jalankan:
    ```powershell
    mongosh --file database/init_nosql.js
    ```
