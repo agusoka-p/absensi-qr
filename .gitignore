@@ -1,0 +1,8 @@
+.env
+api/.env
+__pycache__/
+*.pyc
+.md/
+pdf/
+.DS_Store
+Thumbs.db

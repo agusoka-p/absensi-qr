@@ -1,0 +1,15 @@
+meta {
+  name: 22_my_attendances
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{base_url}}/me/attendances
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{student_1_token}}
+}

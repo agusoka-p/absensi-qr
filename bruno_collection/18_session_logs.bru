@@ -1,0 +1,15 @@
+meta {
+  name: 18_session_logs
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{base_url}}/sessions/{{session_1_id}}/logs
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}

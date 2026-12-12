@@ -1,0 +1,24 @@
+meta {
+  name: 15_checkin_student_1_success
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_1_id}}/checkin
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{student_1_token}}
+}
+
+body:json {
+  {
+    "qr_token": "{{qr_token}}",
+    "latitude": -8.11655,
+    "longitude": 115.08825,
+    "device_hash": "hp-made-001"
+  }
+}

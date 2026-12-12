@@ -1,0 +1,22 @@
+meta {
+  name: 19_manual_excused_student_2
+  type: http
+  seq: 19
+}
+
+put {
+  url: {{base_url}}/sessions/{{session_1_id}}/attendances/{{student_2_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}
+
+body:json {
+  {
+    "status": "excused",
+    "note": "Izin kegiatan organisasi melampirkan surat via WhatsApp panitia"
+  }
+}

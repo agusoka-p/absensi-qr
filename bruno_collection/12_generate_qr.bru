@@ -1,0 +1,21 @@
+meta {
+  name: 12_generate_qr
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_1_id}}/qr
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.qr_token) {
+    bru.setEnvVar("qr_token", res.body.qr_token);
+  }
+}

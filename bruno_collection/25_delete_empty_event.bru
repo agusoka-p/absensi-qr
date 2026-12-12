@@ -1,0 +1,15 @@
+meta {
+  name: 25_delete_empty_event
+  type: http
+  seq: 25
+}
+
+delete {
+  url: {{base_url}}/events/{{empty_event_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}

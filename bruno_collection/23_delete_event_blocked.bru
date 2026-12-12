@@ -1,0 +1,15 @@
+meta {
+  name: 23_delete_event_blocked
+  type: http
+  seq: 23
+}
+
+delete {
+  url: {{base_url}}/events/{{new_event_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}

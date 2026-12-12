@@ -1,0 +1,15 @@
+meta {
+  name: 06_list_events
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/events
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{student_1_token}}
+}

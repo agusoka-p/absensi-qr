@@ -1,0 +1,25 @@
+meta {
+  name: 04_login_student_1
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{student_1_email}}",
+    "password": "{{password}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.access_token) {
+    bru.setEnvVar("student_1_token", res.body.access_token);
+    bru.setEnvVar("student_1_id", String(res.body.user.id));
+  }
+}

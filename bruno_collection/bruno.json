@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Absensi Kampus QR Polyglot",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

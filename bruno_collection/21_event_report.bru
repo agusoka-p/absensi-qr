@@ -1,0 +1,15 @@
+meta {
+  name: 21_event_report
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{base_url}}/events/{{new_event_id}}/report
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}

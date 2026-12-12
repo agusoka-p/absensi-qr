@@ -1,0 +1,28 @@
+meta {
+  name: 24_create_empty_event
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{base_url}}/events
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}
+
+body:json {
+  {
+    "title": "Kegiatan Kosong Uji Hapus",
+    "description": "Belum memiliki catatan absensi di MongoDB."
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.id) {
+    bru.setEnvVar("empty_event_id", String(res.body.id));
+  }
+}

@@ -1,0 +1,41 @@
+meta {
+  name: 09_create_session
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/events/{{new_event_id}}/sessions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{org_token}}
+}
+
+body:json {
+  {
+    "title": "Sesi Pagi QR Dinamis",
+    "location_name": "Auditorium Kampus",
+    "latitude": -8.1165,
+    "longitude": 115.0882,
+    "radius_m": 100,
+    "checkin_open_at": "{{ci_open_iso}}",
+    "late_after": "{{late_after_iso}}",
+    "checkin_close_at": "{{ci_close_iso}}"
+  }
+}
+
+script:pre-request {
+  const now = Date.now();
+  bru.setVar("ci_open_iso", new Date(now - 10 * 60 * 1000).toISOString());
+  bru.setVar("late_after_iso", new Date(now + 20 * 60 * 1000).toISOString());
+  bru.setVar("ci_close_iso", new Date(now + 2 * 60 * 60 * 1000).toISOString());
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.id) {
+    bru.setEnvVar("session_1_id", String(res.body.id));
+  }
+}

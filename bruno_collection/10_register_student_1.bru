@@ -1,0 +1,15 @@
+meta {
+  name: 10_register_student_1
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/events/{{new_event_id}}/participants
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{student_1_token}}
+}

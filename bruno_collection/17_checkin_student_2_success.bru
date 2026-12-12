@@ -1,0 +1,24 @@
+meta {
+  name: 17_checkin_student_2_success
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_1_id}}/checkin
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{student_2_token}}
+}
+
+body:json {
+  {
+    "qr_token": "{{qr_token}}",
+    "latitude": -8.11652,
+    "longitude": 115.08822,
+    "device_hash": "hp-komang-002"
+  }
+}

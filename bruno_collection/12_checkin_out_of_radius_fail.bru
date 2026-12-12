@@ -1,0 +1,24 @@
+meta {
+  name: 12_checkin_out_of_radius_fail
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_1_id}}/checkin
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{student_1_token}}
+}
+
+body:json {
+  {
+    "qr_token": "dummy-qr-token-check-radius",
+    "latitude": -8.1500,
+    "longitude": 115.1000,
+    "device_hash": "hp-made-001"
+  }
+}
