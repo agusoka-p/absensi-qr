@@ -1,4 +1,4 @@
-# Sistem Absensi Kegiatan Kampus — Variasi QR Dinamis (Polyglot Persistence)
+# Sistem Absensi Kegiatan Kampus (Polyglot Persistence)
 
 Backend RESTful API untuk pengelolaan absensi kegiatan kampus (seminar, workshop, kuliah umum, rapat organisasi, PKKMB) khusus mahasiswa. Sistem menggunakan arsitektur **Polyglot Persistence** (gabungan **MySQL** dan **MongoDB** yang dijembatani satu API **FastAPI**), dengan verifikasi kehadiran berbasis **token QR dinamis (30 detik)**, **GPS geofence**, dan **`device_hash` unik per sesi** untuk mencegah titip absen (tanpa foto selfie dan tanpa pemrosesan gambar). Zona waktu operasional menggunakan **WITA (Asia/Makassar)**, sedangkan seluruh stempel waktu di basis data disimpan dalam **UTC**.
 
